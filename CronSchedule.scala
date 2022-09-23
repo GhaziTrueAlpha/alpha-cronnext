@@ -1,15 +1,21 @@
 import java.time.ZonedDateTime
 
-/** Parsed five-field cron schedule (minute hour day-of-month month day-of-week). */
+/** Parsed five-field cron schedule with Vixie-style DOM/DOW combination. */
 final case class CronSchedule(minute: CronField, hour: CronField, dom: CronField, month: CronField, dow: CronField) {
-  def matches(zt: ZonedDateTime): Boolean = {
-    val dowValue = zt.getDayOfWeek.getValue % 7
+  private def domOk(zt: ZonedDateTime): Boolean = dom.allowed.contains(zt.getDayOfMonth)
+  private def dowOk(zt: ZonedDateTime): Boolean = dow.allowed.contains(zt.getDayOfWeek.getValue % 7)
+
+  /** If either day field starts with '*', both must match; otherwise DOM and DOW combine with OR. */
+  def matchesDay(zt: ZonedDateTime): Boolean = {
+    if (dom.star || dow.star) domOk(zt) && dowOk(zt)
+    else domOk(zt) || dowOk(zt)
+  }
+
+  def matches(zt: ZonedDateTime): Boolean =
     minute.allowed.contains(zt.getMinute) &&
       hour.allowed.contains(zt.getHour) &&
-      dom.allowed.contains(zt.getDayOfMonth) &&
       month.allowed.contains(zt.getMonthValue) &&
-      dow.allowed.contains(dowValue)
-  }
+      matchesDay(zt)
 }
 
 object CronSchedule {
