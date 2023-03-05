@@ -6,3 +6,6 @@
 ## v0.5.0 — 2022-07-09
 - outline implement Vixie day-of-month and day-of-week matching semantics implementation notes in DEVLOG
 
+## v0.8.0 — 2023-03-05
+- capture add CronNext command printing upcoming runs in a timezone implementation notes in DEVLOG
+
