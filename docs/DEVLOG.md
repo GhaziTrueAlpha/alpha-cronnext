@@ -9,3 +9,6 @@
 ## v0.8.0 — 2023-03-05
 - capture add CronNext command printing upcoming runs in a timezone implementation notes in DEVLOG
 
+## v0.10.0 — 2025-02-06
+- expand add copy-paste sample cron schedules for weekday and leap-day cases implementation notes in DEVLOG
+
