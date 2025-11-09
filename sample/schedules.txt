@@ -1,0 +1,5 @@
+# CronNext sample expressions (one per line, # comments ignored)
+*/15 9-17 * * 1-5
+30 2 * * 0
+0 0 29 2 *
+0 6 1 * mon
