@@ -12,3 +12,6 @@
 ## v0.10.0 — 2025-02-06
 - expand add copy-paste sample cron schedules for weekday and leap-day cases implementation notes in DEVLOG
 
+## v0.12.0 — 2025-11-12
+- polish add CLI help optional from timestamp and count bounds implementation notes in DEVLOG
+
