@@ -15,3 +15,6 @@
 ## v0.12.0 — 2025-11-12
 - polish add CLI help optional from timestamp and count bounds implementation notes in DEVLOG
 
+## v0.13.0 — 2025-11-27
+- capture add CLI help optional from timestamp and count bounds implementation notes in DEVLOG
+
