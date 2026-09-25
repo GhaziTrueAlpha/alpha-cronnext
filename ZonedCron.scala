@@ -1,23 +1,37 @@
-import java.time.{ZoneId, ZonedDateTime}
+import java.time.{LocalDateTime, ZoneId, ZonedDateTime}
+import scala.collection.mutable
 
-/** Advance a parsed schedule through instants in a target timezone. */
+/** Timezone-aware cron advance engine with DST-safe field jumps. */
 object ZonedCron {
   val MaxYears: Long = 8L
 
-  /** Return fire times strictly after from, scanning minutes up to the horizon. */
+  /** Return up to count fire times strictly after from, within the 8-year horizon. */
   def nextRuns(schedule: CronSchedule, count: Int, zone: ZoneId, from: ZonedDateTime): Vector[ZonedDateTime] = {
     if (count < 1) throw new IllegalArgumentException("count must be positive")
     val start = from.withZoneSameInstant(zone)
     val limit = start.plusYears(MaxYears)
-    var cursor = start.withSecond(0).withNano(0).plusMinutes(1)
     val out = Vector.newBuilder[ZonedDateTime]
+    val firedLocal = mutable.HashSet.empty[LocalDateTime]
+    var cursor = start.withSecond(0).withNano(0).plusMinutes(1)
     var produced = 0
     while (produced < count && !cursor.isAfter(limit)) {
-      if (schedule.matches(cursor)) {
-        out += cursor
-        produced += 1
+      if (!schedule.month.allowed.contains(cursor.getMonthValue)) {
+        cursor = cursor.toLocalDate.withDayOfMonth(1).plusMonths(1).atStartOfDay(zone)
+      } else if (!schedule.matchesDay(cursor)) {
+        cursor = cursor.toLocalDate.plusDays(1).atStartOfDay(zone)
+      } else if (!schedule.hour.allowed.contains(cursor.getHour)) {
+        cursor = cursor.plusHours(1).withMinute(0)
+      } else if (!schedule.minute.allowed.contains(cursor.getMinute)) {
+        cursor = cursor.plusMinutes(1)
+      } else {
+        val local = cursor.toLocalDateTime
+        if (!firedLocal.contains(local)) {
+          out += cursor
+          firedLocal += local
+          produced += 1
+        }
+        cursor = cursor.plusMinutes(1)
       }
-      cursor = cursor.plusMinutes(1)
     }
     out.result()
   }
