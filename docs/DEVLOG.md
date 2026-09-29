@@ -18,3 +18,6 @@
 ## v0.13.0 — 2025-11-27
 - capture add CLI help optional from timestamp and count bounds implementation notes in DEVLOG
 
+## v0.16.0 — 2026-09-29
+- capture add parser matcher and timezone next-run regression tests implementation notes in DEVLOG
+
