@@ -20,7 +20,7 @@ final case class CronSchedule(minute: CronField, hour: CronField, dom: CronField
 
 object CronSchedule {
   def parse(expr: String): CronSchedule = {
-    val parts = expr.split("\\s+")
+    val parts = expr.trim.split("\\s+").filter(_.nonEmpty)
     if (parts.length != 5) throw new IllegalArgumentException("expected 5 fields, got " + parts.length)
     CronSchedule(
       CronField.parse(parts(0), 0, 59),

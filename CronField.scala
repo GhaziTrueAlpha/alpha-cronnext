@@ -12,8 +12,10 @@ object CronField {
     val raw = expr.trim.toLowerCase
     if (raw.isEmpty) throw new IllegalArgumentException("empty cron field")
     val allowed = mutable.TreeSet.empty[Int]
-    raw.split(",").foreach { part =>
-      val slash = part.split("/")
+    raw.split(",", -1).foreach { part =>
+      if (part.isEmpty) throw new IllegalArgumentException("empty list item in '" + expr + "'")
+      val slash = part.split("/", -1)
+      if (slash.length > 2) throw new IllegalArgumentException("too many '/' in '" + part + "'")
       val rangePart = slash(0)
       val step = if (slash.length == 2) parseValue(slash(1), Map.empty, "step") else 1
       if (step <= 0) throw new IllegalArgumentException("step must be positive in '" + part + "'")

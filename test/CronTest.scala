@@ -21,7 +21,7 @@ object CronTest {
   }
 
   def main(args: Array[String]): Unit = {
-    val s = CronSchedule.parse("*/15 9-17 * * 1-5")
+    val s = CronSchedule.parse("  */15\t9-17 * * 1-5  ")
     check(s.matches(zt("2026-01-05T09:00:00")), "Monday 09:00 matches")
     check(s.matches(zt("2026-01-05T17:45:00")), "Monday 17:45 matches")
     check(!s.matches(zt("2026-01-05T18:00:00")), "18:00 excluded")
@@ -66,7 +66,14 @@ object CronTest {
 
     expectError("out-of-range minute", CronSchedule.parse("60 * * * *"))
     expectError("bad field count", CronSchedule.parse("* * * *"))
-    expectError("bad count", ZonedCron.nextRuns(s, 0, berlin, zt("2026-01-05T08:50:00", "Europe/Berlin")))
+    expectError("trailing comma", CronSchedule.parse("1, * * * *"))
+    expectError("too many slashes", CronSchedule.parse("*/2/3 * * * *"))
+    expectError("zero step", CronSchedule.parse("*/0 * * * *"))
+    expectError("reversed range", CronSchedule.parse("10-5 * * * *"))
+    expectError("unknown name", CronSchedule.parse("0 0 * FOO *"))
+    expectError("low count", ZonedCron.nextRuns(s, 0, berlin, zt("2026-01-05T08:50:00", "Europe/Berlin")))
+    expectError("high count", ZonedCron.nextRuns(s, 1001, berlin, zt("2026-01-05T08:50:00", "Europe/Berlin")))
+    expectError("null zone", ZonedCron.nextRuns(s, 1, null, zt("2026-01-05T08:50:00", "Europe/Berlin")))
     println("ok - " + checks + " checks")
   }
 }

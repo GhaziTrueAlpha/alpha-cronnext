@@ -7,7 +7,8 @@ object ZonedCron {
 
   /** Return up to count fire times strictly after from, within the 8-year horizon. */
   def nextRuns(schedule: CronSchedule, count: Int, zone: ZoneId, from: ZonedDateTime): Vector[ZonedDateTime] = {
-    if (count < 1) throw new IllegalArgumentException("count must be positive")
+    if (count < 1 || count > 1000) throw new IllegalArgumentException("count must be between 1 and 1000")
+    if (zone == null || from == null) throw new IllegalArgumentException("zone and from are required")
     val start = from.withZoneSameInstant(zone)
     val limit = start.plusYears(MaxYears)
     val out = Vector.newBuilder[ZonedDateTime]
