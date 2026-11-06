@@ -21,3 +21,6 @@
 ## v0.16.0 — 2026-09-29
 - capture add parser matcher and timezone next-run regression tests implementation notes in DEVLOG
 
+## v0.19.0 — 2026-11-06
+- tighten finalize CronNext batch mode IO error handling and sample validation implementation notes in DEVLOG
+

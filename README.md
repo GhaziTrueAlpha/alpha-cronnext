@@ -4,15 +4,15 @@
 
 **Stack:** Scala
 
-**Status:** v0.16.0 development checkpoint (2026-09-29)
+**Status:** v0.19.0 development checkpoint (2026-11-06)
 
 ## Recent checkpoints
-- v0.11.0 (2025-11-09): add copy-paste sample cron schedules for weekday and leap-day cases
-- v0.12.0 (2025-11-12): polish add CLI help optional from timestamp and count bounds implementation notes in DEVLOG
-- v0.13.0 (2025-11-27): capture add CLI help optional from timestamp and count bounds implementation notes in DEVLOG
 - v0.14.0 (2026-01-22): add CLI help optional from timestamp and count bounds
 - v0.15.0 (2026-09-25): replace minute scan with field-jumping DST-safe next-runs engine
 - v0.16.0 (2026-09-29): capture add parser matcher and timezone next-run regression tests implementation notes in DEVLOG
+- v0.17.0 (2026-10-17): add parser matcher and timezone next-run regression tests
+- v0.18.0 (2026-11-01): harden field syntax whitespace handling and count horizon checks
+- v0.19.0 (2026-11-06): tighten finalize CronNext batch mode IO error handling and sample validation implementation notes in DEVLOG
 
 ## Next milestone
-- v0.17.0: add parser matcher and timezone next-run regression tests
+- v1.0.0: finalize CronNext batch mode IO error handling and sample validation
