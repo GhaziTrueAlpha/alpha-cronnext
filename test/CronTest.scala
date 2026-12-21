@@ -74,6 +74,13 @@ object CronTest {
     expectError("low count", ZonedCron.nextRuns(s, 0, berlin, zt("2026-01-05T08:50:00", "Europe/Berlin")))
     expectError("high count", ZonedCron.nextRuns(s, 1001, berlin, zt("2026-01-05T08:50:00", "Europe/Berlin")))
     expectError("null zone", ZonedCron.nextRuns(s, 1, null, zt("2026-01-05T08:50:00", "Europe/Berlin")))
+
+    val source = scala.io.Source.fromFile("sample/schedules.txt", "UTF-8")
+    val samples = try source.getLines().map(_.trim).filter(l => l.nonEmpty && !l.startsWith("#")).toVector finally source.close()
+    check(samples.length == 4, "sample file lists four schedules")
+    samples.foreach(expr => CronSchedule.parse(expr))
+    check(samples.contains("*/15 9-17 * * 1-5"), "sample includes weekday quarter-hours")
+    check(samples.contains("0 0 29 2 *"), "sample includes leap-day schedule")
     println("ok - " + checks + " checks")
   }
 }
